@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生活电器材料科技情报 · Materials Research &amp; Intelligence</title>
+<style>
+:root{--blue:#2f6fed;--blue2:#1d4fc4;--bg:#f4f7fc;--line:#e3e9f4;--fg:#1c2430;--sub:#6b7a90;--card:#fff;--ok:#1a9e4c;--warn:#d97706}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg);font-size:14px;line-height:1.65}
+a{color:var(--blue);text-decoration:none}
+.topbar{background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;padding:0 24px;position:sticky;top:0;z-index:9;box-shadow:0 2px 10px rgba(20,50,120,.18)}
+.topbar .in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:22px;height:58px;flex-wrap:wrap}
+.logo{font-size:17px;font-weight:700;white-space:nowrap}
+.logo small{display:block;font-size:10.5px;font-weight:400;color:#cfe0ff;letter-spacing:1px}
+.nav{display:flex;gap:2px}
+.nav a{color:#dbe7ff;padding:8px 16px;border-radius:6px;font-size:14px;cursor:pointer}
+.nav a.on,.nav a:hover{background:rgba(255,255,255,.16);color:#fff;text-decoration:none}
+.tstats{margin-left:auto;font-size:12px;color:#dbe7ff;text-align:right}
+.modebar{max-width:1280px;margin:12px auto 0;padding:0 16px}
+.modebar .in{background:#fff7e8;border:1px solid #f5d9a8;color:#8a5a12;border-radius:8px;padding:8px 14px;font-size:13px}
+.hero{max-width:1280px;margin:12px auto 0;padding:20px 24px;background:linear-gradient(120deg,#eaf1fe,#f8fbff);border:1px solid var(--line);border-radius:12px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.hero h1{font-size:20px;color:var(--blue2)}
+.hero p{color:var(--sub);font-size:13px;margin-top:4px}
+.srcstat{margin-left:auto;font-size:12px;color:var(--sub);text-align:right;line-height:1.9}
+.ok{color:var(--ok)}.wr{color:var(--warn)}
+.main{max-width:1280px;margin:14px auto 40px;padding:0 16px;display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.pt{font-size:14px;font-weight:600;color:var(--blue2);margin-bottom:10px;padding-left:8px;border-left:3px solid var(--blue)}
+.tree details{margin-bottom:2px}
+.tree summary{cursor:pointer;font-weight:600;padding:5px 4px;list-style:none;border-radius:6px;font-size:13px}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary:before{content:"▸";color:var(--sub);margin-right:6px}
+.tree details[open] summary:before{content:"▾"}
+.tree a.leaf{display:block;padding:5px 4px 5px 22px;border-radius:6px;color:var(--sub);font-size:13px;cursor:pointer}
+.tree a.leaf:hover,.tree a.leaf.on{background:#eef3fd;color:var(--blue)}
+.block{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:14px;overflow:hidden}
+.bh{background:linear-gradient(90deg,#eaf1fe,#f8fbff);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bh .t{font-size:15px;font-weight:600;color:var(--blue2)}
+.bh .tp{font-size:12px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:20px;padding:2px 12px}
+.card{padding:13px 16px;border-top:1px solid var(--line)}
+.card:hover{background:#fbfcff}
+.ct{font-size:14.5px;font-weight:600;line-height:1.5}
+.ct a{color:var(--fg)}.ct a:hover{color:var(--blue)}
+.cm{font-size:12px;color:var(--sub);margin:5px 0 4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{background:#f0f4fa;border-radius:5px;padding:1px 8px;font-size:11.5px}
+.tag.oa{background:#e6f6ec;color:var(--ok)}
+.tag.src{background:#eaf1fe;color:var(--blue)}
+.tag.lbl{background:#fff3e0;color:#b45309;border:1px solid #fcd9a8}
+.sum{color:var(--sub);font-size:13px;margin-top:2px}
+.more-link{font-size:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.toolbar input,.toolbar select{padding:8px 12px;border:1px solid var(--line);border-radius:6px;font-size:13px;background:#fff}
+.toolbar input[type=number]{width:92px}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:8px 18px;cursor:pointer;font-size:13px}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.pg{display:flex;gap:6px;align-items:center;justify-content:center;padding:16px;font-size:13px;flex-wrap:wrap}
+.pg span{padding:5px 11px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:#fff}
+.pg span.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.empty{padding:50px 20px;text-align:center;color:var(--sub)}
+.foot{max-width:1280px;margin:0 auto;padding:0 16px 30px;color:#9aa7bd;font-size:12px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(15,25,45,.45);display:none;z-index:20;overflow:auto;padding:40px 16px}
+.modal .box{background:#fff;max-width:960px;margin:0 auto;border-radius:12px;padding:20px}
+.modal .x{float:right;cursor:pointer;font-size:20px;color:var(--sub)}
+.adminbar{position:fixed;left:0;right:0;bottom:0;background:#101a2c;color:#dbe7ff;padding:10px 20px;z-index:15;display:none;box-shadow:0 -2px 12px rgba(0,0,0,.25)}
+.adminbar .in{max-width:1280px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.adminbar .btn{background:#2f6fed}
+.adminbar .log{font-size:12px;color:#9fb4d8;max-height:60px;overflow:auto;flex:1;min-width:220px}
+@media(max-width:860px){.main{grid-template-columns:1fr}.left{display:none}.tstats{display:none}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <div class="logo">生活电器材料科技情报<small>MATERIALS RESEARCH &amp; INTELLIGENCE</small></div>
+  <div class="nav">
+    <a data-v="home" class="on">首页</a>
+    <a data-v="frontier">学术前沿</a>
+    <a data-v="news">技术热点</a>
+    <a data-v="history">历史情报</a>
+  </div>
+  <div class="tstats" id="topstats">载入中…</div>
+</div></div>
+
+<div class="modebar" id="modebar" style="display:none"><div class="in" id="modebarText"></div></div>
+
+<div class="hero">
+  <div>
+    <h1>材料科技前沿 · 本周精选</h1>
+    <p>全球学术成果与材料创新动态 · 每周日更新 · 管理员发布后一周内版面固定</p>
+  </div>
+  <div class="srcstat" id="srcstat"></div>
+</div>
+
+<div class="main">
+  <div class="panel left">
+    <div class="pt">技术分类</div>
+    <div class="tree" id="tree"></div>
+  </div>
+  <div>
+    <section id="view-home"><div id="blocks"></div></section>
+    <section id="view-frontier" style="display:none">
+      <div class="panel">
+        <div class="pt">学术前沿 · 全量论文</div>
+        <div class="toolbar">
+          <input id="fq" type="search" placeholder="搜索标题 / 摘要 / 期刊关键词" style="min-width:220px">
+          <input id="fj" type="search" placeholder="期刊名包含" style="min-width:130px">
+          <input id="yf" type="number" placeholder="起始年"><input id="yt" type="number" placeholder="截止年">
+          <select id="fb"><option value="">全部板块</option></select>
+          <select id="fs"><option value="score">按综合相关度</option><option value="cites">按引用量</option><option value="date">按发表时间</option></select>
+          <button class="btn" onclick="renderFrontier()">检索</button>
+          <button class="btn ghost" onclick="exportCSV()">导出表格</button>
+        </div>
+        <div id="flist"></div>
+        <div class="pg" id="fpg"></div>
+      </div>
+    </section>
+    <section id="view-news" style="display:none">
+      <div class="panel">
+        <div class="pt">技术热点 · X-MOL 科研资讯</div>
+        <div id="xstatus" style="font-size:12px;color:var(--sub);margin-bottom:10px"></div>
+        <div id="xlist"></div>
+      </div>
+    </section>
+    <section id="view-history" style="display:none">
+      <div class="panel">
+        <div class="pt">历史情报 · 本机最近 4 期</div>
+        <div id="hlist"></div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="foot">数据来源：OpenAlex · Crossref · Semantic Scholar · X-MOL ｜ 近半年内 · SCI 期刊白名单筛选 ｜ 每周日管理员发布，本期内容一周内固定</div>
+
+<div class="modal" id="modal"><div class="box"><span class="x" onclick="document.getElementById('modal').style.display='none'">✕</span><div id="modalbody"></div></div></div>
+
+<div class="adminbar" id="adminbar"><div class="in">
+  <b style="color:#fff">管理面板</b>
+  <span id="admWeek" style="font-size:12px;color:#9fb4d8"></span>
+  <button class="btn" onclick="adminFetch()">① 抓取本期</button>
+  <button class="btn" onclick="adminPublish()" id="pubBtn" disabled>② 发布本期（下载 snapshot.js）</button>
+  <button class="btn ghost" style="background:#1a2740;color:#9fb4d8;border-color:#33456b" onclick="adminCheck()">数据源自检</button>
+  <span class="log" id="adminlog">抓取后可发布。发布后把下载的 snapshot.js 覆盖到共享盘网站文件夹。</span>
+</div></div>
+
+<script src="snapshot.js"></script>
+<script>
+/* ==================== 可修改区：板块与关键词配置 ==================== */
+const ADMIN_PW = "sdaliyuxin";   // 管理员密码（建议只存在本文件，勿外传）
+const BLOCKS = [
+  {id:"1.1", title:"催化净化", sub:["VOCs 催化氧化","臭氧分解催化","热催化燃烧","光催化净化"],
+   queries:["VOCs catalytic oxidation","ozone catalytic decomposition","thermal catalytic combustion air",
+            "low temperature catalytic oxidation","photocatalytic air purification","formaldehyde catalytic oxidation",
+            "catalytic deodorization indoor air","catalytic antibacterial air"],
+   extra:["catalytic air purification material"], min:8},
+  {id:"1.2", title:"吸附净化", sub:["活性炭吸附","沸石与分子筛","MOFs 吸附剂","复合吸附材料"],
+   queries:["activated carbon air purification","zeolite adsorption VOC","MOF adsorbent gas separation",
+            "activated alumina adsorbent","silica gel adsorption","porous carbon adsorbent indoor air",
+            "biochar adsorption air","adsorbent material indoor air quality"],
+   extra:["activated carbon adsorption"], min:8, keep:["活性炭"]},
+  {id:"1.3", title:"主动净化", sub:["静电集尘","驻极体滤材","低温等离子体","臭氧技术"],
+   queries:["electrostatic precipitation air cleaner","non-thermal plasma air purification",
+            "dielectric barrier discharge VOC removal","electret filter material","negative ion air purification",
+            "uv photochemical air purification","electrocoagulation aerosol removal"],
+   extra:["air purification technology high impact"], min:5},
+  {id:"2", title:"加湿与湿度管理材料", sub:[], queries:["evaporative humidification material","humidifier filter wick antibacterial","air humidification material"], min:5},
+  {id:"3", title:"衣物护理与纺织材料", sub:[], queries:["functional textile steam care","fabric wrinkle removal steam pressing","antibacterial textile finishing care"], min:5},
+  {id:"4", title:"抗菌与防霉材料", sub:[], queries:["antibacterial coating material","antimicrobial surface polymer appliance","antifungal coating material"], min:5},
+  {id:"5", title:"高分子结构材料", sub:[], queries:["heat resistant polymer appliance housing","polymer weathering UV resistance aging","flame retardant polymer housing"], min:5},
+];
+const POOL = [
+  {key:"水净化材料", queries:["reverse osmosis membrane water purification","water filter cartridge material"]},
+  {key:"发热与热管理", queries:["PTC ceramic heater element","thermal insulation material appliance"]},
+  {key:"电池与电源", queries:["lithium ion battery fast charging material","wireless charging material"]},
+  {key:"食品接触安全", queries:["food contact material safety","food packaging polymer migration"]},
+  {key:"传感与智能材料", queries:["humidity gas sensor material","flexible temperature sensor"]},
+  {key:"航空航天材料", queries:["aerospace composite material","aerogel thermal protection"]},
+  {key:"金属材料", queries:["lightweight aluminum alloy","high strength metal material"]},
+  {key:"耐腐蚀材料", queries:["corrosion resistant coating","anti corrosion surface treatment"]},
+  {key:"陶瓷材料", queries:["advanced functional ceramic","piezoelectric ceramic material"]},
+  {key:"声学降噪", queries:["noise reduction material","acoustic damping polymer"]},
+];
+const FRONTIER = [
+  {key:"AI 材料研发", queries:["machine learning materials discovery","AI accelerated materials design"]},
+  {key:"新兴材料", queries:["emerging functional materials 2026","novel smart materials energy"]},
+];
+/* 期刊白名单（点名刊）；黑名单全局排除 */
+const NAMED = ["applied catalysis b","applied catalysis a","acs catalysis","journal of catalysis","catalysis today",
+"catalysis science technology","chinese journal of catalysis","environmental science technology","journal of hazardous materials",
+"chemical engineering journal","applied surface science","separation and purification technology","chemosphere",
+"industrial engineering chemistry research","microporous mesoporous materials","adsorption","journal of porous materials",
+"carbon","acs applied materials interfaces","journal of colloid interface science","science china materials",
+"plasma chemistry plasma processing","plasma processes polymers","ieee transactions plasma science","ieee transactions dielectrics electrical insulation",
+"high voltage","journal of electrostatics","aerosol air quality research","building environment","indoor air",
+"international journal heat mass transfer","membranes","textile research journal","journal textile institute","fibers polymers",
+"cellulose","journal materials science","coloration technology","acs applied bio materials","materials science engineering c",
+"journal materials chemistry b","materials today bio","international journal antimicrobial agents","progress organic coatings",
+"surface coatings technology","polymer degradation stability","polymer","polymer composites","high performance polymers",
+"polymer engineering science","journal applied polymer science","composites science technology","composites part a","composites part b",
+"materials design","fire materials","journal fire sciences","acs applied polymer materials","polymer international",
+"journal membrane science","desalination","water research","journal power sources","electrochimica acta","energy storage materials",
+"food packaging shelf life","food chemistry","sensors actuators b","acs sensors","ieee sensors journal","aerospace science technology",
+"chinese journal aeronautics","composite structures","acta materialia","journal alloys compounds","materials science engineering a",
+"corrosion science","npj materials degradation","ceramics international","journal european ceramic society","journal american ceramic society",
+"journal advanced ceramics","applied acoustics","journal sound vibration","plasma science technology","contributions plasma physics",
+"ieee transactions industry applications","aerosol science technology","journal aerosol science","advanced oxidation technology",
+"nature","nature communications","nature chemistry","nature materials","nature nanotechnology","science","science advances",
+"journal american chemical society","angewandte chemie","chem","joule","matter","device","chem catalysis","advanced materials",
+"nano letters","acs nano","advanced functional materials","small","nano energy","energy environmental science","national science review"];
+const BLACKLIST = [];
+const PROXIES = [u=>"https://corsproxy.io/?url="+encodeURIComponent(u),
+                 u=>"https://api.cors.lol/?url="+encodeURIComponent(u),
+                 u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u),
+                 u=>"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u)];
+/* ==================== 以下不用改 ==================== */
+const CORE_N = 6, POOL_N = 3, FRONTIER_N = 3, TOTAL_CAP = 50;
+const SRC = {openalex:null, crossref:null, s2:null, xmol:null, proxy:null};
+
+const norm = s => (s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+const day=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-day+3);const f=new Date(Date.UTC(t.getUTCFullYear(),0,4));
+return t.getUTCFullYear()+"-W"+String(1+Math.round((t-f)/(7*864e5))).padStart(2,"0");}
+function weekId(){return isoWeek(new Date());}
+function pubWeekId(){const d=new Date();if(d.getDay()===0)d.setDate(d.getDate()+1);return isoWeek(d);}  // 周日发布=标次周
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+function pickWeekly(){
+  const wid=weekId();let last="";
+  try{const r=JSON.parse(localStorage.getItem("sa_last_sig")||"null");if(r&&r.week!==wid)last=r.sig;}catch(e){}
+  for(let salt=0;salt<30;salt++){
+    const r=mulberry([...wid+salt].reduce((a,c)=>a+c.charCodeAt(0),7));
+    const topics={};BLOCKS.forEach(b=>{if(b.sub.length)topics[b.id]=b.sub[Math.floor(r()*b.sub.length)];});
+    const pool=[...POOL].sort(()=>r()-.5).slice(0,4);
+    const fr=[...FRONTIER].sort(()=>r()-.5).slice(0,1);
+    const sig=JSON.stringify([topics,pool.map(p=>p.key),fr.map(f=>f.key)]);
+    if(sig!==last){try{localStorage.setItem("sa_last_sig",JSON.stringify({week:wid,sig}));}catch(e){}return {topics,pool,fr};}
+  }
+  return {topics:{},pool:POOL.slice(0,4),fr:FRONTIER.slice(0,1)};
+}
+/* 每篇论文的小标签自动归类 */
+function classify(x){
+  const s=(x.t+" "+(x.sum||"")).toLowerCase();
+  if(x.blk==="1.1"){
+    if(/photo\s?catal/.test(s))return "光催化";
+    if(/ozone/.test(s))return "臭氧催化";
+    if(/\bvoc\b|volatile organic|formaldehyde|benzene|toluene/.test(s))return "VOCs催化";
+    if(/low[\s-]?temperature/.test(s))return "低温催化";
+    if(/thermal|combustion/.test(s))return "热催化";
+    return "其他催化";
+  }
+  if(x.blk==="1.2"){
+    if(/activated carbon|biochar|porous carbon/.test(s))return "活性炭";
+    if(/zeolite|molecular sieve/.test(s))return "沸石分子筛";
+    if(/\bmof\b|metal-organic framework/.test(s))return "MOFs";
+    return "其他吸附剂";
+  }
+  if(x.blk==="1.3"){
+    if(/electret/.test(s))return "驻极体";
+    if(/plasma|dielectric barrier|corona discharge/.test(s))return "等离子体";
+    if(/ozone/.test(s))return "臭氧技术";
+    if(/electrostatic|precipitat|ioniz/.test(s))return "静电集尘";
+    return "其他主动净化";
+  }
+  return null;
+}
+async function fetchJSON(url,timeout=25000){
+  const c=new AbortController();const t=setTimeout(()=>c.abort(),timeout);
+  try{const r=await fetch(url,{signal:c.signal});clearTimeout(t);if(!r.ok)throw 0;return await r.json();}
+  catch(e){clearTimeout(t);return null;}
+}
+function invText(inv){if(!inv)return"";const arr=[];for(const[w,ps]of Object.entries(inv))for(const p of ps)arr[p]=w;
+  return arr.join(" ").replace(/\s+/g," ").slice(0,300);}
+function tierOf(journal){
+  const nj=norm(journal);if(!nj)return 0;
+  if(BLACKLIST.some(b=>b&&nj.includes(norm(b))))return 0;
+  return NAMED.some(n=>nj.includes(n))?100:0;
+}
+function cutoffDate(){return new Date(Date.now()-26*7*864e5).toISOString().slice(0,10);}
+async function fetchOpenAlex(q,per=25){
+  const url="https://api.openalex.org/works?search="+encodeURIComponent(q)
+    +"&filter=from_publication_date:"+cutoffDate()+",type:article"
+    +"&per-page="+per+"&sort=cited_by_count:desc&mailto=reader@example.com";
+  const j=await fetchJSON(url);if(!j)return[];
+  return (j.results||[]).map(w=>({t:w.display_name||"",
+    u:(w.best_open_access_pdf&&w.best_open_access_pdf.url)||(w.doi||w.id||""),
+    j:(w.primary_location&&w.primary_location.source&&w.primary_location.source.display_name)||"",
+    d:w.publication_date||"",n:w.cited_by_count||0,oa:!!(w.open_access&&w.open_access.is_oa),
+    sum:invText(w.abstract_inverted_index)}));
+}
+async function fetchBlock(block,quota){
+  let raw=[];
+  for(const q of block.queries){raw=raw.concat(await fetchOpenAlex(q,20));}
+  let cands=filterSort(raw,block.blk);
+  if(cands.length<block.min&&block.extra){
+    for(const q of block.extra){cands=cands.concat(filterSort(await fetchOpenAlex(q,25),block.blk));cands=dedupeSort(cands);}
+  }
+  cands=cands.slice(0,Math.max(quota,block.min));
+  return applyKeep(cands,block);
+}
+function filterSort(raw,blk){
+  const seen=new Set(),out=[];
+  for(const x of raw){
+    const tier=tierOf(x.j);if(!tier)continue;
+    const k=norm(x.t).slice(0,80);if(!k||seen.has(k))continue;seen.add(k);
+    out.push({...x,blk:blk,score:x.n+tier,label:classify({...x,blk:blk})});
+  }
+  return out.sort((a,b)=>b.score-a.score);
+}
+function dedupeSort(xs){const seen=new Set();return xs.filter(x=>{const k=norm(x.t).slice(0,80);
+  if(seen.has(k))return false;seen.add(k);return true;}).sort((a,b)=>b.score-a.score);}
+function applyKeep(cands,block){
+  if(!block.keep)return cands;
+  const keep=block.keep,labeled=cands.map(x=>({...x,label:classify(x)}));
+  const must=labeled.filter(x=>keep.includes(x.label));
+  const rest=labeled.filter(x=>!keep.includes(x.label));
+  const head=must.slice(0,Math.max(2,must.length));   // 活性炭≥2
+  return head.concat(rest).slice(0,Math.max(block.min,6));
+}
+async function fetchXmol(url){
+  let html=null,used=null;
+  for(const p of PROXIES){
+    try{const r=await fetch(p(url));if(r.ok){const t=await r.text();
+      if(t&&t.length>2000){html=t;used=p(url).slice(0,42);break;}}}catch(e){}
+  }
+  SRC.proxy=used?("可用代理："+used):"无可用代理";
+  if(!html){SRC.xmol=false;return[];}
+  const doc=new DOMParser().parseFromString(html,"text/html");
+  const seen=new Set(),items=[];
+  doc.querySelectorAll('a[href*="/news/"]').forEach(a=>{
+    const h=a.getAttribute("href")||"",m=h.match(/\/news\/(\d+)/);
+    const t=(a.textContent||"").trim().replace(/\s+/g," ");
+    if(m&&t.length>10&&!seen.has(m[1])){seen.add(m[1]);
+      items.push({t:t,u:h.startsWith("http")?h:"https://www.x-mol.com"+h});}
+  });
+  SRC.xmol=items.length>0;return items.slice(0,25);
+}
+</script>
+<script>
+let ALL=[],NEWS_ITEMS=[],WEEK_META=null,PLAN=[],READY=false,MODE="live";
+const FT={q:"",j:"",yf:"",yt:"",b:"",s:"score",page:1,per:10};
+let LAST_PICK=null;
+
+function makePlan(pick){
+  const plan=[];
+  BLOCKS.forEach(b=>plan.push({...b,blk:b.id,g:b.title,topic:pick.topics[b.id]||null,
+    quota:b.id==="1.1"?8:b.id==="1.2"?8:b.id==="1.3"?6:5,core:true}));
+  pick.pool.forEach((p,i)=>plan.push({...p,blk:"P"+(i+1),g:p.key,topic:null,quota:POOL_N,min:2,core:false}));
+  pick.fr.forEach((f,i)=>plan.push({...f,blk:"F"+(i+1),g:"前沿瞭望 · "+f.key,topic:null,quota:FRONTIER_N,min:2,core:false}));
+  return plan;
+}
+async function build(force){
+  const pick=pickWeekly();LAST_PICK=pick;
+  PLAN=makePlan(pick);
+  WEEK_META={week:pubWeekId(),date:new Date().toLocaleDateString("zh-CN"),topics:pick.topics,
+             pool:pick.pool.map(p=>p.key),fr:pick.fr.map(f=>f.key)};
+  const results=await Promise.all(PLAN.map(p=>fetchBlock(p,p.quota).then(xs=>xs.map(x=>({...x,blk:p.blk,g:p.g,core:p.core})))));
+  let items=dedupeSort(results.flat());
+  if(items.length>TOTAL_CAP){
+    const core=items.filter(x=>x.core),ext=items.filter(x=>!x.core);
+    const keepC=core.slice(0,Math.min(core.length,40));
+    items=keepC.concat(ext.slice(0,TOTAL_CAP-keepC.length));
+  }
+  ALL=items;
+  NEWS_ITEMS=await fetchXmol("https://www.x-mol.com/news/chem");
+  SRC.openalex=ALL.length>0;READY=true;
+  renderAll();
+}
+function renderAll(){
+  renderTree();renderBlocks();renderFrontier();renderSrc();renderHistory();renderNews();
+  document.getElementById("topstats").textContent=
+    `${WEEK_META.week} 期 · 收录 ${ALL.length} 篇 · ${MODE==="snapshot"?"发布于 "+WEEK_META.date:"更新于 "+WEEK_META.date}`;
+}
+function cardHTML(x){
+  const lbl=x.label?`<span class="tag lbl">${esc(x.label)}</span>`:"";
+  return `<div class="card">
+    <div class="cm">
+      <span class="tag src">RESEARCH ARTICLE</span><span class="tag">${esc(x.blk)} ${esc(x.g)}</span>${lbl}
+      <span class="tag">${esc(x.j)}</span><span>${esc(x.d)}</span>
+      <span>被引 ${x.n}</span>${x.oa?'<span class="tag oa">OA</span>':""}
+    </div>
+    <div class="ct"><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></div>
+    ${x.sum?`<div class="sum">${esc(x.sum)}</div>`:""}
+    <div style="margin-top:4px"><a class="more-link" href="${esc(x.u)}" target="_blank" rel="noopener">原文链接 ›</a></div>
+  </div>`;
+}
+function renderTree(){
+  const el=document.getElementById("tree");
+  let h=`<a class="leaf on" data-b="" onclick="filterHome('')">全部板块（${ALL.length}）</a>`;
+  h+=`<details open><summary>净化材料与技术</summary>`;
+  PLAN.filter(p=>p.blk.startsWith("1.")).forEach(p=>{
+    h+=`<a class="leaf" data-b="${p.blk}" onclick="filterHome('${p.blk}')">${p.blk} ${esc(p.g)}</a>`;});
+  h+=`</details>`;
+  PLAN.filter(p=>!p.blk.startsWith("1.")&&p.core).forEach(p=>{
+    h+=`<details open><summary>${esc(p.g)}</summary><a class="leaf" data-b="${p.blk}" onclick="filterHome('${p.blk}')">${p.blk} ${esc(p.g)}</a></details>`;});
+  const ext=PLAN.filter(p=>!p.core);
+  if(ext.length){h+=`<details open><summary>拓展板块</summary>`;
+    ext.forEach(p=>{h+=`<a class="leaf" data-b="${p.blk}" onclick="filterHome('${p.blk}')">${esc(p.g)}</a>`;});h+=`</details>`;}
+  el.innerHTML=h;
+  const sel=document.getElementById("fb");sel.innerHTML='<option value="">全部板块</option>';
+  PLAN.forEach(p=>{const o=document.createElement("option");o.value=p.blk;o.textContent=p.blk+" "+p.g;sel.appendChild(o);});
+}
+let HOME_FILTER="";
+function filterHome(b){HOME_FILTER=b||"";
+  document.querySelectorAll("#tree .leaf").forEach(x=>x.classList.toggle("on",(x.dataset.b||"")===(b||"")));
+  renderBlocks();}
+function renderBlocks(){
+  const by={};ALL.forEach(x=>{(by[x.blk]=by[x.blk]||[]).push(x);});
+  let html="";
+  PLAN.forEach(p=>{
+    const lst=by[p.blk];if(!lst||!lst.length)return;
+    if(HOME_FILTER&&p.blk!==HOME_FILTER)return;
+    const tp=p.topic?`<span class="tp">本期主题：${esc(p.topic)}</span>`:"";
+    html+=`<div class="block" id="b-${p.blk}"><div class="bh"><span class="t">${p.blk} ${esc(p.g)}</span>${tp}</div>${lst.map(cardHTML).join("")}</div>`;
+  });
+  document.getElementById("blocks").innerHTML=html||'<div class="empty">本期暂无数据</div>';
+}
+function renderSrc(){
+  const ok=v=>v===true?'<span class="ok">✓</span>':v===false?'<span class="wr">✗</span>':'…';
+  const modeTxt=MODE==="snapshot"?"已载入本期快照（版面固定）":"实时模式（本机直接抓取）";
+  document.getElementById("srcstat").innerHTML=
+    `${esc(WEEK_META.week)} 期 · ${modeTxt}<br>论文库 ${ok(SRC.openalex)}　X-MOL ${ok(SRC.xmol)}　${esc(SRC.proxy||"")}`;
+}
+function renderNews(){
+  const st=document.getElementById("xstatus"),list=document.getElementById("xlist");
+  if(MODE==="snapshot"){
+    st.innerHTML=SRC.xmol===false?'<span class="wr">本期快照未含 X-MOL 资讯（抓取时网络受限）</span>'
+      :`<span class="ok">✓ 本期快照已含 X-MOL 资讯 ${NEWS_ITEMS.length} 条</span>`;
+  }else{
+    st.innerHTML=SRC.xmol===false?('<span class="wr">✗ X-MOL 抓取失败：跨域代理被网络拦截（'+esc(SRC.proxy||"无可用代理")+'）</span>')
+      :`<span class="ok">✓ X-MOL 已连接</span>（${esc(SRC.proxy||"")}）`;
+  }
+  list.innerHTML=NEWS_ITEMS.map(x=>`<div class="card" style="border:1px solid var(--line);border-radius:8px;margin-bottom:8px">
+    <div class="cm"><span class="tag src">X-MOL</span></div>
+    <div class="ct"><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></div></div>`).join("")
+    ||'<div class="empty">本期暂无资讯</div>';
+}
+/* ---------- 学术前沿 ---------- */
+function frontierFiltered(){
+  let xs=[...ALL];
+  if(FT.b)xs=xs.filter(x=>x.blk===FT.b);
+  if(FT.q)xs=xs.filter(x=>(x.t+" "+(x.sum||"")+" "+x.j).toLowerCase().includes(FT.q));
+  if(FT.j)xs=xs.filter(x=>norm(x.j).includes(norm(FT.j)));
+  if(FT.yf)xs=xs.filter(x=>parseInt((x.d||"0").slice(0,4))>=+FT.yf);
+  if(FT.yt)xs=xs.filter(x=>parseInt((x.d||"9999").slice(0,4))<=+FT.yt);
+  xs.sort(FT.s==="cites"?(a,b)=>b.n-a.n:FT.s==="date"?(a,b)=>(b.d||"").localeCompare(a.d||""):(a,b)=>b.score-a.score);
+  return xs;
+}
+function renderFrontier(){
+  if(!READY)return;
+  FT.q=document.getElementById("fq").value.trim().toLowerCase();
+  FT.j=document.getElementById("fj").value;FT.yf=document.getElementById("yf").value;
+  FT.yt=document.getElementById("yt").value;FT.b=document.getElementById("fb").value;
+  FT.s=document.getElementById("fs").value;
+  const xs=frontierFiltered(),pages=Math.max(1,Math.ceil(xs.length/FT.per));
+  if(FT.page>pages)FT.page=pages;
+  const rows=xs.slice((FT.page-1)*FT.per,FT.page*FT.per);
+  document.getElementById("flist").innerHTML=rows.length?rows.map(cardHTML).join("")
+    :`<div class="empty">共 ${xs.length} 条结果</div>`;
+  let pg=`<span onclick="FT.page=1;renderFrontier()">‹</span>`;
+  for(let i=1;i<=pages;i++)pg+=i===FT.page?`<span class="on">${i}</span>`:`<span onclick="FT.page=${i};renderFrontier()">${i}</span>`;
+  pg+=`<span onclick="FT.page=${pages};renderFrontier()">›</span>`;
+  document.getElementById("fpg").innerHTML=xs.length>FT.per?pg:"";
+}
+function exportCSV(){
+  const xs=frontierFiltered();
+  const head=["板块","小标签","题名","期刊","日期","被引","OA","链接","摘要"];
+  const rows=xs.map(x=>[x.blk,x.label||"",x.t,x.j,x.d,x.n,x.oa?"是":"",x.u,(x.sum||"").replace(/[\r\n]+/g," ")]);
+  const csv="\ufeff"+[head,...rows].map(r=>r.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  a.download="材料情报论文_"+WEEK_META.week+".csv";a.click();
+}
+/* ---------- 历史情报 ---------- */
+function saveHistory(){
+  let h=[];try{h=JSON.parse(localStorage.getItem("sa_history")||"[]");}catch(e){}
+  h=h.filter(x=>x.week!==WEEK_META.week);
+  h.push({week:WEEK_META.week,date:WEEK_META.date,count:ALL.length,items:ALL,meta:WEEK_META});
+  h=h.slice(-4);
+  try{localStorage.setItem("sa_history",JSON.stringify(h));}catch(e){}
+  renderHistory();
+}
+function renderHistory(){
+  let h=[];try{h=JSON.parse(localStorage.getItem("sa_history")||"[]");}catch(e){}
+  document.getElementById("hlist").innerHTML=h.length?h.slice().reverse().map((x,i)=>`
+    <div class="card" style="border:1px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer" onclick="viewHist(${h.length-1-i})">
+      <div class="cm"><span class="tag">${esc(x.week)}</span><span>${esc(x.date)}</span><span>${x.count} 篇</span></div>
+      <div class="ct">${esc(Object.values(x.meta.topics||{}).join("、"))}${x.meta.pool&&x.meta.pool.length?" ｜ 拓展："+esc(x.meta.pool.join("、")):""}</div>
+    </div>`).join(""):'<div class="empty">暂无历史记录</div>';
+}
+function viewHist(i){
+  let h=[];try{h=JSON.parse(localStorage.getItem("sa_history")||"[]");}catch(e){}
+  const x=h[i];if(!x)return;
+  const by={};x.items.forEach(it=>{(by[it.blk]=by[it.blk]||[]).push(it);});
+  let html=`<div class="pt">${esc(x.week)} 期 · ${esc(x.date)} · ${x.count} 篇</div>`;
+  Object.keys(by).forEach(b=>{
+    const g=x.items.find(it=>it.blk===b).g;
+    html+=`<div class="block"><div class="bh"><span class="t">${b} ${esc(g)}</span></div>${by[b].map(cardHTML).join("")}</div>`;
+  });
+  document.getElementById("modalbody").innerHTML=html;
+  document.getElementById("modal").style.display="block";
+}
+/* ---------- 视图切换 ---------- */
+document.querySelectorAll(".nav a").forEach(a=>a.onclick=()=>{
+  document.querySelectorAll(".nav a").forEach(x=>x.classList.toggle("on",x===a));
+  ["home","frontier","news","history"].forEach(v=>document.getElementById("view-"+v).style.display=(v===a.dataset.v?"block":"none"));
+  if(a.dataset.v==="history")renderHistory();
+});
+/* ---------- 管理员 ---------- */
+function alog(msg){document.getElementById("adminlog").innerHTML=msg;}
+let ADMIN=false;
+function initAdmin(){
+  if(!/admin=1/.test(location.search))return;
+  if(sessionStorage.getItem("sa_admin")==="1"){ADMIN=true;}
+  else{
+    const pw=prompt("请输入管理员密码：");
+    if(pw!==ADMIN_PW){alert("密码错误");return;}
+    sessionStorage.setItem("sa_admin","1");ADMIN=true;
+  }
+  document.getElementById("adminbar").style.display="block";
+  document.body.style.paddingBottom="70px";
+  document.getElementById("admWeek").textContent="本期将发布为："+pubWeekId();
+}
+async function adminFetch(){
+  alog("正在抓取（约 1~2 分钟）…");document.getElementById("pubBtn").disabled=true;
+  MODE="live";
+  try{await build(true);alog(`抓取完成：${ALL.length} 篇论文，X-MOL ${SRC.xmol?"成功":"失败"}。可以发布了。`);
+    document.getElementById("pubBtn").disabled=false;}
+  catch(e){alog("抓取出错："+esc(e));}
+}
+function adminPublish(){
+  const snap={week:pubWeekId(),date:new Date().toLocaleDateString("zh-CN"),
+    topics:WEEK_META.topics,pool:WEEK_META.pool,fr:WEEK_META.fr,plan:PLAN,
+    items:ALL,news:NEWS_ITEMS,
+    src:{openalex:SRC.openalex,xmol:SRC.xmol,proxy:SRC.proxy}};
+  const js="// 生活电器材料科技情报 · 本期快照 "+snap.week+" · 发布于 "+snap.date+"\n"
+    +"window.SNAPSHOT="+JSON.stringify(snap).replace(/<\//g,"<\\/")+";\n";
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([js],{type:"text/javascript"}));
+  a.download="snapshot.js";a.click();
+  alog(`已生成 snapshot.js（${snap.week} 期，${ALL.length} 篇）。<br>请把它放进 index.html 所在的文件夹并覆盖旧文件。`);
+}
+async function adminCheck(){
+  alog("自检中…");
+  const tests=[];
+  const oa=await fetchJSON("https://api.openalex.org/works?per-page=0");
+  SRC.openalex=!!(oa&&oa.meta);tests.push("OpenAlex "+(SRC.openalex?"✓":"✗"));
+  const cr=await fetchJSON("https://api.crossref.org/works?rows=0");
+  SRC.crossref=!!(cr&&cr.message);tests.push("Crossref "+(SRC.crossref?"✓":"✗"));
+  const s2=await fetchJSON("https://api.semanticscholar.org/graph/v1/paper/search?limit=1&fields=title&query=materials");
+  SRC.s2=!!(s2&&s2.data);tests.push("SemanticScholar "+(SRC.s2?"✓":"✗"));
+  await fetchXmol("https://www.x-mol.com/news/chem");
+  tests.push("X-MOL "+(SRC.xmol?"✓":"✗")+"（"+(SRC.proxy||"无代理可用")+"）");
+  renderSrc();
+  alog("数据源自检："+tests.join(" ｜ ")+(SRC.xmol?"":'<br><span style="color:#f0a">X-MOL 不通时：请 IT 放行 corsproxy.io 或 api.cors.lol，或改在家用网络发布</span>'));
+}
+/* ---------- 启动 ---------- */
+(function init(){
+  initAdmin();
+  if(window.SNAPSHOT&&SNAPSHOT.items&&SNAPSHOT.items.length){
+    MODE="snapshot";
+    ALL=SNAPSHOT.items;NEWS_ITEMS=SNAPSHOT.news||[];
+    WEEK_META={week:SNAPSHOT.week,date:SNAPSHOT.date,topics:SNAPSHOT.topics||{},pool:SNAPSHOT.pool||[],fr:SNAPSHOT.fr||[]};
+    PLAN=SNAPSHOT.plan||[];SRC.openalex=true;SRC.xmol=SNAPSHOT.src?SNAPSHOT.src.xmol:null;SRC.proxy=SNAPSHOT.src?SNAPSHOT.src.proxy:null;
+    READY=true;renderAll();saveHistory();return;
+  }
+  document.getElementById("modebar").style.display="block";
+  document.getElementById("modebarText").innerHTML=
+    "当前为<b>实时模式</b>：本机直接联网抓取，未使用管理员发布的 snapshot.js。普通用户请以管理员发布的 snapshot.js 为准。";
+  build();
+})();
+</script>
+</body></html>
